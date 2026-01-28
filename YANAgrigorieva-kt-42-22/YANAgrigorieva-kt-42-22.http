@@ -1,0 +1,6 @@
+@YANAgrigorieva_kt_42_22_HostAddress = http://localhost:5119
+
+GET {{YANAgrigorieva_kt_42_22_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
