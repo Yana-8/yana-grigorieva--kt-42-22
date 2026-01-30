@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using YANAgrigorieva_kt_42_22;
 
-namespace ANNzhuravl_Kt_42_22.Controllers
+namespace YANAgrigorieva_kt_42_22
 {
     [ApiController]
     [Route("[controller]")]
@@ -22,6 +22,8 @@ namespace ANNzhuravl_Kt_42_22.Controllers
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
+            _logger.LogError("Method was called");
+
             return Enumerable.Range(1, 5).Select(index => new WeatherForecast
             {
                 Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
@@ -30,5 +32,15 @@ namespace ANNzhuravl_Kt_42_22.Controllers
             })
             .ToArray();
         }
+        [HttpPost(Name = "AddNewSummary")]
+        public string[] AddNewSummary([FromBody] string newSummary)
+        {
+            _logger.LogError("New method was called");
+
+            var list = Summaries.ToList();
+            list.Add(newSummary);
+            return list.ToArray();
+        }
     }
+
 }
