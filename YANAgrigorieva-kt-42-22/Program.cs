@@ -1,5 +1,7 @@
-﻿using NLog;
+﻿using Microsoft.EntityFrameworkCore;
+using NLog;
 using NLog.Web;
+using YANAgrigorieva_kt_42_22.Database;
 
 var builder = WebApplication.CreateBuilder(args);
 var logger = LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
@@ -19,6 +21,9 @@ try
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen();
 
+    builder.Services.AddDbContext<TeacherDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
     var app = builder.Build();
 
     // Configure the HTTP request pipeline.
@@ -36,7 +41,7 @@ try
 catch (Exception ex)
 {
     logger.Error(ex, "Stopped program because of exception");
-    throw; // ← Добавьте это для отладки
+    throw; 
 }
 finally
 {
