@@ -1,32 +1,39 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NLog;
 using NLog.Web;
+using System.Text.Json.Serialization;
 using YANAgrigorieva_kt_42_22.Database;
+using YANAgrigorieva_kt_42_22.Interfaces.DepartmentInterfaces;
+using YANAgrigorieva_kt_42_22.Interfaces.DisciplineInterfaces;
+using YANAgrigorieva_kt_42_22.Interfaces.LoadInterfaces;  // ← Добавьте это
 
 var builder = WebApplication.CreateBuilder(args);
 var logger = LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
 
 try
 {
-    // УБРАЛИ ЭТУ СТРОКУ ↓
-    // builder.Logging.ClearProviders();
+    builder.Host.UseNLog();
 
-    builder.Host.UseNLog(); // ← Добавляем NLog
+    builder.Services.AddControllers()
+        .AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+        });
 
-    // Add services to the container.
-    builder.Services.AddControllers(); // ← Добавьте это!
     builder.Services.AddAuthorization();
-
-    // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen();
 
     builder.Services.AddDbContext<TeacherDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+    // Регистрация сервисов
+    builder.Services.AddScoped<IDepartmentService, DepartmentService>();
+    builder.Services.AddScoped<IDisciplineService, DisciplineService>();
+    builder.Services.AddScoped<ILoadService, LoadService>();  // ← Добавьте это
 
     var app = builder.Build();
 
-    // Configure the HTTP request pipeline.
     if (app.Environment.IsDevelopment())
     {
         app.UseSwagger();
@@ -41,7 +48,7 @@ try
 catch (Exception ex)
 {
     logger.Error(ex, "Stopped program because of exception");
-    throw; 
+    throw;
 }
 finally
 {

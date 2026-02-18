@@ -32,12 +32,11 @@ namespace YANAgrigorieva_kt_42_22.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("AcademicDegrees", (string)null);
+                    b.ToTable("AcademicDegrees");
                 });
 
             modelBuilder.Entity("YANAgrigorieva_kt_42_22.Models.Department", b =>
@@ -47,6 +46,9 @@ namespace YANAgrigorieva_kt_42_22.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("FoundationDate")
+                        .HasColumnType("date");
 
                     b.Property<int?>("HeadId")
                         .HasColumnType("int");
@@ -75,12 +77,11 @@ namespace YANAgrigorieva_kt_42_22.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Disciplines", (string)null);
+                    b.ToTable("Disciplines");
                 });
 
             modelBuilder.Entity("YANAgrigorieva_kt_42_22.Models.Load", b =>
@@ -106,7 +107,7 @@ namespace YANAgrigorieva_kt_42_22.Migrations
 
                     b.HasIndex("TeacherId");
 
-                    b.ToTable("Loads", (string)null);
+                    b.ToTable("Loads");
                 });
 
             modelBuilder.Entity("YANAgrigorieva_kt_42_22.Models.Position", b =>
@@ -119,12 +120,11 @@ namespace YANAgrigorieva_kt_42_22.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Positions", (string)null);
+                    b.ToTable("Positions");
                 });
 
             modelBuilder.Entity("YANAgrigorieva_kt_42_22.Models.Teacher", b =>
@@ -180,7 +180,7 @@ namespace YANAgrigorieva_kt_42_22.Migrations
                     b.HasOne("YANAgrigorieva_kt_42_22.Models.Discipline", "Discipline")
                         .WithMany("Loads")
                         .HasForeignKey("DisciplineId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("YANAgrigorieva_kt_42_22.Models.Teacher", "Teacher")

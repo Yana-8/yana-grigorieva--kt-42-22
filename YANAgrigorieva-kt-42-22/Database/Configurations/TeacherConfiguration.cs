@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using YANAgrigorieva_kt_42_22.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using YANAgrigorieva_kt_42_22.Models;
 
 namespace YANAgrigorieva_kt_42_22.Database.Configurations
 {
